@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "about": "Public schema of United Compute's GPU price data. One definition for the API (unitedcompute.ai/api/v1), the open dataset (github.com/United-Compute/gpu-price-tracker) and its mirrors. The export checks its columns against this file; the watchdog checks the live API against it.",
   "license": "CC BY 4.0. Attribution: United Compute, https://unitedcompute.ai",
   "conventions": {
@@ -14,7 +14,7 @@
       "files": ["offers.csv", "offers.parquet", "offers.json"],
       "api": {"path": "/api/v1/offers?in_stock=any&pricing=any&limit=1", "list": "offers", "match": "exact"},
       "fields": [
-        {"name": "offer_id", "type": "string", "description": "Stable id of the offer: cloud, the cloud's own product id, tier and pricing. Joins `offers`, `price_changes` and `daily_prices`."},
+        {"name": "offer_id", "type": "string", "description": "Stable id of the offer: cloud, the cloud's own product id, tier and pricing, plus `|<n>x` for a multi-GPU machine (e.g. `|8x`). Joins `offers`, `price_changes` and `daily_prices`."},
         {"name": "gpu_id", "type": "string", "description": "Canonical GPU id, e.g. h100-sxm-80gb (see `gpus`)."},
         {"name": "gpu_name", "type": "string", "description": "GPU name, e.g. H100 SXM."},
         {"name": "vendor", "type": "string", "description": "NVIDIA, AMD, ..."},
@@ -27,7 +27,7 @@
         {"name": "cloud_type", "type": "string", "description": "datacenter (the cloud's own or partner data centers) or community (marketplace hosts)."},
         {"name": "pricing", "type": "string", "description": "on_demand or spot."},
         {"name": "currency", "type": "string", "description": "Always USD."},
-        {"name": "gpu_count", "type": "integer", "description": "Always 1: prices are for a single GPU."},
+        {"name": "gpu_count", "type": "integer", "description": "GPUs rented together as one machine: 1 = a single GPU; 2, 4 or 8 = a whole multi-GPU machine. Prices stay per GPU-hour (machine = price x gpu_count)."},
         {"name": "price_per_hour", "type": "number", "nullable": true, "description": "Price you can rent at now; null if sold out or not fresh."},
         {"name": "list_price_per_hour", "type": "number", "nullable": true, "description": "Advertised price, which may not be available."},
         {"name": "in_stock", "type": "boolean", "nullable": true, "description": "Rentable at the last check; null if not fresh."},
@@ -49,6 +49,7 @@
         {"name": "provider_id", "type": "string", "description": "See `offers`."},
         {"name": "cloud_type", "type": "string", "description": "See `offers`."},
         {"name": "pricing", "type": "string", "description": "See `offers`."},
+        {"name": "gpu_count", "type": "integer", "description": "See `offers`."},
         {"name": "price_per_hour", "type": "number", "nullable": true, "description": "Rentable price from this moment; null if sold out."},
         {"name": "list_price_per_hour", "type": "number", "nullable": true, "description": "Advertised price."},
         {"name": "in_stock", "type": "boolean", "nullable": true, "description": "Rentable from this moment."},
@@ -66,6 +67,7 @@
         {"name": "provider_id", "type": "string", "description": "See `offers`."},
         {"name": "cloud_type", "type": "string", "description": "See `offers`."},
         {"name": "pricing", "type": "string", "description": "See `offers`."},
+        {"name": "gpu_count", "type": "integer", "description": "See `offers`."},
         {"name": "price_min", "type": "number", "nullable": true, "description": "Lowest rentable price that day; null if never in stock."},
         {"name": "price_max", "type": "number", "nullable": true, "description": "Highest rentable price that day."},
         {"name": "price_avg", "type": "number", "nullable": true, "description": "Average rentable price, weighted by time in stock."},

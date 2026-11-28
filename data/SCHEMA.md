@@ -1,4 +1,4 @@
-# Data schema (version 1)
+# Data schema (version 2)
 
 Generated from `schema.json`. The same field names are used by the API at https://unitedcompute.ai/api/v1.
 
@@ -17,7 +17,7 @@ API: `/api/v1/offers`
 
 | Field | Type | Description |
 |---|---|---|
-| `offer_id` | string | Stable id of the offer: cloud, the cloud's own product id, tier and pricing. Joins `offers`, `price_changes` and `daily_prices`. |
+| `offer_id` | string | Stable id of the offer: cloud, the cloud's own product id, tier and pricing, plus `|<n>x` for a multi-GPU machine (e.g. `|8x`). Joins `offers`, `price_changes` and `daily_prices`. |
 | `gpu_id` | string | Canonical GPU id, e.g. h100-sxm-80gb (see `gpus`). |
 | `gpu_name` | string | GPU name, e.g. H100 SXM. |
 | `vendor` | string | NVIDIA, AMD, ... |
@@ -30,7 +30,7 @@ API: `/api/v1/offers`
 | `cloud_type` | string | datacenter (the cloud's own or partner data centers) or community (marketplace hosts). |
 | `pricing` | string | on_demand or spot. |
 | `currency` | string | Always USD. |
-| `gpu_count` | integer | Always 1: prices are for a single GPU. |
+| `gpu_count` | integer | GPUs rented together as one machine: 1 = a single GPU; 2, 4 or 8 = a whole multi-GPU machine. Prices stay per GPU-hour (machine = price x gpu_count). |
 | `price_per_hour` | number, nullable | Price you can rent at now; null if sold out or not fresh. |
 | `list_price_per_hour` | number, nullable | Advertised price, which may not be available. |
 | `in_stock` | boolean, nullable | Rentable at the last check; null if not fresh. |
@@ -55,6 +55,7 @@ Files: `history/YYYY/MM/YYYY-MM-DD.csv.gz`, `price_changes.parquet`
 | `provider_id` | string | See `offers`. |
 | `cloud_type` | string | See `offers`. |
 | `pricing` | string | See `offers`. |
+| `gpu_count` | integer | See `offers`. |
 | `price_per_hour` | number, nullable | Rentable price from this moment; null if sold out. |
 | `list_price_per_hour` | number, nullable | Advertised price. |
 | `in_stock` | boolean, nullable | Rentable from this moment. |
@@ -75,6 +76,7 @@ Files: `daily_prices.csv`, `daily_prices.parquet`
 | `provider_id` | string | See `offers`. |
 | `cloud_type` | string | See `offers`. |
 | `pricing` | string | See `offers`. |
+| `gpu_count` | integer | See `offers`. |
 | `price_min` | number, nullable | Lowest rentable price that day; null if never in stock. |
 | `price_max` | number, nullable | Highest rentable price that day. |
 | `price_avg` | number, nullable | Average rentable price, weighted by time in stock. |

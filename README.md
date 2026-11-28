@@ -1,6 +1,6 @@
 # GPU Price Tracker: open data
 
-Live GPU rental prices **and availability** across 59 clouds, from the
+Live GPU rental prices **and availability** across 60 clouds, from the
 [United Compute GPU price tracker](https://unitedcompute.ai/gpu-price-tracker).
 
 Most GPU price lists show what a cloud *charges*. This dataset records what you can actually
