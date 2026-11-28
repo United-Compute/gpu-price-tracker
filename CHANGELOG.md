@@ -3,6 +3,19 @@
 Format changes to the dataset and the API. Adding a column is not breaking; renaming or removing
 one bumps `schema_version` (in `data/schema.json` and `offers.json`).
 
+## Schema version 2 (28 Nov 2026)
+
+New: whole multi-GPU machines (2, 4 or 8 GPUs rented together, e.g. an 8x H100 node), collected
+since 28 Nov 2026 for about 50 clouds. Prices stay per GPU-hour; a machine costs
+`price_per_hour * gpu_count`.
+
+- `gpu_count` is now also a column in `price_changes` (history files) and `daily_prices`
+  (it was always 1 in `offers` before).
+- Machine rows have `offer_id` ending in `|<n>x` (e.g. `lambda|gpu_8x_h100_sxm5|default|on_demand|8x`);
+  single-GPU ids are unchanged.
+- To keep the old single-GPU view, filter `gpu_count = 1`.
+- History files were rewritten once to add the column (values unchanged).
+
 ## Schema version 1 (25 Nov 2026)
 
 Breaking: column names now match the live API (unitedcompute.ai/api/v1), defined once in
