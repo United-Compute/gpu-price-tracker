@@ -39,8 +39,9 @@ jobs:
           DATABASE_URL: ${{ secrets.NODES_DEV_DATABASE_URL }}
       - name: Collect
         working-directory: src
-        run: python -m collector.run ${{ inputs.providers }}
+        run: python -m collector.run $PROVIDERS
         env:
+          PROVIDERS: ${{ inputs.providers }}
           DATABASE_URL: ${{ secrets.NODES_DEV_DATABASE_URL }}
           LYCEUM_API_KEY: ${{ secrets.LYCEUM_API_KEY }}
           LAMBDA_API_KEY: ${{ secrets.LAMBDA_API_KEY }}
