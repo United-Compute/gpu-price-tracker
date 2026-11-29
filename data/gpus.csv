@@ -14,6 +14,7 @@ b300-sxm-288gb,B300 SXM,NVIDIA,288,datacenter,SXM
 gb200-186gb,GB200,NVIDIA,186,datacenter,Superchip
 gb300-288gb,GB300,NVIDIA,288,datacenter,Superchip
 gh200-96gb,GH200,NVIDIA,96,datacenter,Superchip
+h100-mega-sxm-80gb,H100 Mega SXM,NVIDIA,80,datacenter,SXM
 h100-nvl-94gb,H100 NVL,NVIDIA,94,datacenter,PCIe
 h100-pcie-80gb,H100 PCIe,NVIDIA,80,datacenter,PCIe
 h100-sxm-80gb,H100 SXM,NVIDIA,80,datacenter,SXM
@@ -27,6 +28,7 @@ mi325x-256gb,AMD MI325X,AMD,256,datacenter,OAM
 mi350x-288gb,AMD MI350X,AMD,294,datacenter,OAM
 mi355x-288gb,AMD MI355X,AMD,288,datacenter,OAM
 p100-pcie-16gb,Tesla P100,NVIDIA,16,datacenter,PCIe
+p4-8gb,Tesla P4,NVIDIA,8,datacenter,PCIe
 quadro-rtx-6000-24gb,Quadro RTX 6000,NVIDIA,24,workstation,PCIe
 rtx-2000-ada-16gb,RTX 2000 Ada,NVIDIA,16,workstation,PCIe
 rtx-3060-12gb,RTX 3060,NVIDIA,12,consumer,PCIe

@@ -30,12 +30,12 @@ API: `/api/v1/offers`
 | `cloud_type` | string | datacenter (the cloud's own or partner data centers) or community (marketplace hosts). |
 | `pricing` | string | on_demand or spot. |
 | `currency` | string | Always USD. |
-| `gpu_count` | integer | GPUs rented together as one machine: 1 = a single GPU; 2, 4 or 8 = a whole multi-GPU machine. Prices stay per GPU-hour (machine = price x gpu_count). |
+| `gpu_count` | integer | GPUs rented together as one machine: 1 = a single GPU; 2, 4, 8 or 16 = a whole multi-GPU machine. Prices stay per GPU-hour (machine = price x gpu_count). |
 | `price_per_hour` | number, nullable | Price you can rent at now; null if sold out or not fresh. |
 | `list_price_per_hour` | number, nullable | Advertised price, which may not be available. |
-| `in_stock` | boolean, nullable | Rentable at the last check; null if not fresh. |
+| `in_stock` | boolean, nullable | Rentable at the last check; null if not fresh, or if the cloud does not publish availability (e.g. Google Cloud on-demand: list price only, price_per_hour null). |
 | `stock_level` | string, nullable | low, medium, high or available (cloud reports no level); null if not reported or not fresh. |
-| `regions` | json | Where it is in stock: array of {id, location, stock}. id is a data center id or a 2-letter country code. Empty if not reported or not fresh. |
+| `regions` | json | Where it is in stock: array of {id, location, stock}. id is a data center id or a 2-letter country code. Empty if not reported or not fresh. When in_stock is null (availability not published), where it is offered. |
 | `checked_at` | timestamp | Last time the collector saw this offer. |
 | `changed_at` | timestamp | Last time its price or stock changed. |
 | `first_seen_at` | timestamp | When the collector first saw this offer. |
