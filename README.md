@@ -1,11 +1,11 @@
 # GPU Price Tracker: open data
 
-Live GPU rental prices **and availability** across 59 clouds, from the
+Live GPU rental prices **and availability** across 61 clouds, from the
 [United Compute GPU price tracker](https://unitedcompute.ai/gpu-price-tracker).
 
 Most GPU price lists show what a cloud *charges*. This dataset records what you can actually
-*rent right now*: every 15 minutes, for every single-GPU offer, the list price, whether it is in
-stock, where, and the price you would really pay.
+*rent right now*: every 15 minutes, for every offer (single GPUs and whole 2/4/8-GPU machines), the
+list price, whether it is in stock, where, and the price you would really pay.
 
 **Browse it live:** [unitedcompute.ai/gpu-price-tracker](https://unitedcompute.ai/gpu-price-tracker)
 
@@ -36,7 +36,8 @@ h100 = daily[(daily.gpu_id == "h100-sxm-80gb") & (daily.pricing == "on_demand")]
 print(h100.groupby("date").price_min.min())   # cheapest rentable H100 per day
 ```
 
-Rules: single GPU (1x) only; prices converted to USD and without VAT; marketplaces have no list
+Rules: single GPUs plus whole multi-GPU machines since 28 Nov 2026 (`gpu_count` 2, 4 or 8; filter
+`gpu_count = 1` for single GPUs only); prices are per GPU-hour, converted to USD and without VAT; marketplaces have no list
 price, so their price is the cheapest free machine and the stock level comes from the number of
 free machines (1–2 low, 3–9 medium, 10+ high).
 

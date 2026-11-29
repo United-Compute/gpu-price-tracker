@@ -58,5 +58,8 @@ jobs:
           DAYTONA_API_KEY: ${{ secrets.DAYTONA_API_KEY }}
           MESHIVE_API_KEY: ${{ secrets.MESHIVE_API_KEY }}
           GCORE_API_KEY: ${{ secrets.GCORE_API_KEY }}
+          GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+          GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          HOTAISLE_API_KEY: ${{ secrets.HOTAISLE_API_KEY }}

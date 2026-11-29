@@ -16,10 +16,12 @@ empiriolabs,EmpirioLabs,https://empiriolabs.ai/gpu-cloud,false,true,,2026-11-21T
 excesssupply,Excess Supply,https://platform.shadeform.ai/,false,false,Shadeform,2026-11-21T17:37:38Z
 fluence,Fluence,https://fluence.ai/gpu-cloud,true,false,,2026-11-20T18:59:41Z
 gcore,Gcore,https://gcore.com/pricing/ai,false,false,,2026-11-20T19:13:10Z
+gcp,Google Cloud,https://cloud.google.com/compute/gpus-pricing,false,false,,2026-11-29T00:39:02Z
 gpuai,GPU.ai,https://gpu.ai,true,true,,2026-11-21T17:37:38Z
 gpuhub,GPUhub,https://www.gpuhub.com,false,false,,2026-11-20T18:40:19Z
 gpuwerk,GPUwerk,https://gpuwerk.com/pricing/,false,false,,2026-11-21T17:45:09Z
 hostinger,Hostinger,https://www.hostinger.com/gpu-hosting,false,false,,2026-11-20T17:46:32Z
+hotaisle,Hot Aisle,https://hotaisle.xyz/pricing/,false,false,,2026-11-28T14:02:14Z
 huggingface,Hugging Face,https://huggingface.co/docs/inference-endpoints/pricing,false,true,,2026-11-21T17:37:38Z
 hyperbolic,Hyperbolic,https://app.hyperbolic.ai/gpus,true,false,,2026-11-20T18:48:05Z
 hyperstack,Hyperstack,https://www.hyperstack.cloud/gpu-pricing,false,false,,2026-11-20T17:41:58Z
