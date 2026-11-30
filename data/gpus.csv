@@ -77,3 +77,4 @@ v100-pcie-16gb,V100 PCIe,NVIDIA,16,datacenter,PCIe
 v100-pcie-32gb,V100 PCIe 32GB,NVIDIA,32,datacenter,PCIe
 v100-sxm-16gb,V100 SXM2,NVIDIA,16,datacenter,SXM
 v100-sxm-32gb,V100 SXM2 32GB,NVIDIA,32,datacenter,SXM
+v100s-32gb,V100S,NVIDIA,32,datacenter,PCIe
