@@ -20,22 +20,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      # The collector's code is private (yachty66/gpu-index); this public repo runs it and
+      # The collector's code is private (index/ in yachty66/united-compute); this public repo runs it and
       # publishes the data. Read-only deploy key.
       - uses: actions/checkout@v4
         with:
-          repository: yachty66/gpu-index
-          ssh-key: ${{ secrets.GPU_INDEX_DEPLOY_KEY }}
+          repository: yachty66/united-compute
+          ssh-key: ${{ secrets.UC_REPO_DEPLOY_KEY }}
           path: src
+          sparse-checkout: index
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: src/requirements.txt
-      - run: pip install -r src/requirements.txt
+          cache-dependency-path: src/index/requirements.txt
+      - run: pip install -r src/index/requirements.txt
       - name: Export
-        working-directory: src
-        run: python -m collector.export ../data
+        working-directory: src/index
+        run: python -m collector.export ../../data
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Commit
@@ -50,20 +51,20 @@ jobs:
       # dataset card generated from the schema. Repo secret HF_TOKEN: fine-grained, write access
       # to the united-compute org.
       - name: Mirror to Hugging Face
-        working-directory: src
+        working-directory: src/index
         run: |
           pip install -q "huggingface_hub>=0.26"
-          python -m collector.hf ../data
+          python -m collector.hf ../../data
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
       # Same data on Kaggle (kaggle.com/datasets/maxhager/gpu-cloud-prices). Secrets: KAGGLE_USERNAME,
       # KAGGLE_API_TOKEN (Max's token from kaggle.com/settings).
       - name: Mirror to Kaggle
         if: always()
-        working-directory: src
+        working-directory: src/index
         run: |
           pip install -q "kaggle>=2.2" six  # kaggle 2.2.5 imports six without declaring it
-          python -m collector.kaggle_upload ../data
+          python -m collector.kaggle_upload ../../data
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}

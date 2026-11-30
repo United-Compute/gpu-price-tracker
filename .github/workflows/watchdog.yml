@@ -30,19 +30,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # The collector's code is private (yachty66/gpu-index); this public repo runs it and
+      # The collector's code is private (index/ in yachty66/united-compute); this public repo runs it and
       # publishes the data. Read-only deploy key.
       - uses: actions/checkout@v4
         with:
-          repository: yachty66/gpu-index
-          ssh-key: ${{ secrets.GPU_INDEX_DEPLOY_KEY }}
+          repository: yachty66/united-compute
+          ssh-key: ${{ secrets.UC_REPO_DEPLOY_KEY }}
           path: src
+          sparse-checkout: index
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
       - run: python -m collector.watchdog
-        working-directory: src
+        working-directory: src/index
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           GH_TOKEN: ${{ github.token }}
