@@ -2,6 +2,7 @@ id,name,url,marketplace,reseller,via,added_at
 akamai,Akamai Cloud,https://www.linode.com/pricing/#gpu,false,false,,2026-11-21T17:45:05Z
 akash,Akash,https://akash.network/pricing/gpus/,true,false,,2026-11-20T17:27:35Z
 aquanode,Aquanode,https://www.aquanode.io,true,true,,2026-11-21T17:37:38Z
+aws,Amazon Web Services (AWS),https://aws.amazon.com/ec2/pricing/on-demand/,false,false,,2026-11-30T18:04:55Z
 clore,Clore.ai,https://clore.ai/marketplace,true,false,,2026-11-20T17:43:19Z
 cloudgpu,CloudGPU,https://cloudgpu.app/pricing,false,false,,2026-11-20T17:41:59Z
 cloudrift,CloudRift,https://www.cloudrift.ai/pricing,true,false,,2026-11-20T17:27:37Z
