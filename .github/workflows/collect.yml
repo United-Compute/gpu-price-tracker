@@ -58,6 +58,10 @@ jobs:
           IONET_API_KEY: ${{ secrets.IONET_API_KEY }}
           DAYTONA_API_KEY: ${{ secrets.DAYTONA_API_KEY }}
           MESHIVE_API_KEY: ${{ secrets.MESHIVE_API_KEY }}
+          NEBIUS_TENANT_ID: ${{ secrets.NEBIUS_TENANT_ID }}
+          NEBIUS_SERVICE_ACCOUNT_ID: ${{ secrets.NEBIUS_SERVICE_ACCOUNT_ID }}
+          NEBIUS_PUBLIC_KEY_ID: ${{ secrets.NEBIUS_PUBLIC_KEY_ID }}
+          NEBIUS_PRIVATE_KEY: ${{ secrets.NEBIUS_PRIVATE_KEY }}
           GCORE_API_KEY: ${{ secrets.GCORE_API_KEY }}
           GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
           GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
