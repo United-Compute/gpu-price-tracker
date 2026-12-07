@@ -12,7 +12,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       # The collector's code is private (index/ in yachty66/united-compute); this public repo runs it and
       # publishes the data. Read-only deploy key.
@@ -21,7 +21,12 @@ jobs:
           repository: yachty66/united-compute
           ssh-key: ${{ secrets.UC_REPO_DEPLOY_KEY }}
           path: src
-          sparse-checkout: index
+          # index = the collector; web/app, web/lib, web/scripts = the site's data builder (step "Site data").
+          sparse-checkout: |
+            index
+            web/app
+            web/lib
+            web/scripts
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -73,3 +78,37 @@ jobs:
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
           AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           HOTAISLE_API_KEY: ${{ secrets.HOTAISLE_API_KEY }}
+      # Precompute everything the site shows (tracker, API, price indexes, history charts, cloud and buy
+      # data) and push it to unitedcompute.ai, so page renders never query Neon (web/lib/snapshot.ts).
+      # The change log is kept in the Actions cache between runs; only new rows are read from Neon.
+      # !cancelled(): also after a failed collect (a run that fails on one provider still wrote the others).
+      - name: Restore site data archive
+        if: ${{ !cancelled() }}
+        uses: actions/cache/restore@v4
+        with:
+          path: snapshot-archive
+          key: snap-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: snap-archive-
+      - uses: actions/setup-node@v4
+        if: ${{ !cancelled() }}
+        with:
+          node-version: 22
+      - name: Site data
+        id: site
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/snapdeps" && cd "$RUNNER_TEMP/snapdeps"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund --silent tsx@4.23.15 @neondatabase/serverless@1.0.2 @vercel/functions@3.11.3
+          ln -s "$RUNNER_TEMP/snapdeps/node_modules" "$GITHUB_WORKSPACE/src/web/node_modules"
+          cd "$GITHUB_WORKSPACE/src/web" && ./node_modules/.bin/tsx scripts/snapshot.ts
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SNAPSHOT_SECRET: ${{ secrets.SNAPSHOT_SECRET }}
+          SNAP_ARCHIVE: ${{ github.workspace }}/snapshot-archive/archive.json.gz
+      - name: Save site data archive
+        if: ${{ !cancelled() && steps.site.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: snapshot-archive
+          key: snap-archive-${{ github.run_id }}-${{ github.run_attempt }}
