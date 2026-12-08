@@ -3,6 +3,15 @@
 Format changes to the dataset and the API. Adding a column is not breaking; renaming or removing
 one bumps `schema_version` (in `data/schema.json` and `offers.json`).
 
+## Per-GPU daily JSON history (8 Dec 2026)
+
+Not breaking (new files only). `data/history/json/{gpu_id}/{YYYY-MM-DD}.json.gz`: one gzipped JSON
+file per GPU and finished UTC day, backfilled to 19 Nov 2026, with each offer's state at 00:00 UTC
+(`open`), every change that day (`changes`), per-offer and per-cloud daily min / max /
+time-weighted avg and share of the day in stock (`daily`, `clouds`), and `availability`.
+`data/history/json/manifest.json` lists the GPUs and dates. Files never change once written.
+They back the API endpoint [`/api/v1/history`](https://unitedcompute.ai/api#history).
+
 ## Schema version 2 (28 Nov 2026)
 
 New: whole multi-GPU machines (2, 4 or 8 GPUs rented together, e.g. an 8x H100 node), collected
