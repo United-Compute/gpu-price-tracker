@@ -1,0 +1,409 @@
+{
+ "format": 1,
+ "license": "CC BY 4.0, United Compute (https://unitedcompute.ai)",
+ "first_date": "2026-11-19",
+ "last_date": "2026-12-07",
+ "path": "history/json/{gpu_id}/{date}.json.gz",
+ "gpus": {
+  "a10-24gb": {
+   "name": "A10",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "a100-pcie-40gb": {
+   "name": "A100 PCIe 40GB",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "a100-pcie-80gb": {
+   "name": "A100 PCIe 80GB",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "a100-sxm-40gb": {
+   "name": "A100 SXM 40GB",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "a100-sxm-80gb": {
+   "name": "A100 SXM 80GB",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "a10g-24gb": {
+   "name": "A10G",
+   "first_date": "2026-11-21",
+   "last_date": "2026-12-07"
+  },
+  "a16-16gb": {
+   "name": "A16",
+   "first_date": "2026-11-21",
+   "last_date": "2026-12-07"
+  },
+  "a30-24gb": {
+   "name": "A30",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "a40-48gb": {
+   "name": "A40",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "b200-sxm-180gb": {
+   "name": "B200 SXM",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "b300-mig-1g-34gb": {
+   "name": "B300 MIG slice 34GB",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "b300-sxm-288gb": {
+   "name": "B300 SXM",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "b300-sxm6-pc-288gb": {
+   "name": "B300 PC",
+   "first_date": "2026-12-01",
+   "last_date": "2026-12-07"
+  },
+  "gb200-186gb": {
+   "name": "GB200",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "gb300-288gb": {
+   "name": "GB300",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "gh200-96gb": {
+   "name": "GH200",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "h100-mega-sxm-80gb": {
+   "name": "H100 Mega SXM",
+   "first_date": "2026-11-29",
+   "last_date": "2026-12-07"
+  },
+  "h100-nvl-94gb": {
+   "name": "H100 NVL",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "h100-pcie-80gb": {
+   "name": "H100 PCIe",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "h100-sxm-80gb": {
+   "name": "H100 SXM",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "h200-nvl-141gb": {
+   "name": "H200 NVL",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "h200-sxm-141gb": {
+   "name": "H200 SXM",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "l4-24gb": {
+   "name": "L4",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "l40-48gb": {
+   "name": "L40",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "l40s-48gb": {
+   "name": "L40S",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "mi300x-192gb": {
+   "name": "AMD MI300X",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "mi325x-256gb": {
+   "name": "AMD MI325X",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "mi350x-288gb": {
+   "name": "AMD MI350X",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "mi355x-288gb": {
+   "name": "AMD MI355X",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "p100-pcie-16gb": {
+   "name": "Tesla P100",
+   "first_date": "2026-11-21",
+   "last_date": "2026-12-07"
+  },
+  "p4-8gb": {
+   "name": "Tesla P4",
+   "first_date": "2026-11-29",
+   "last_date": "2026-12-07"
+  },
+  "quadro-rtx-6000-24gb": {
+   "name": "Quadro RTX 6000",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-2000-ada-16gb": {
+   "name": "RTX 2000 Ada",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-3060-12gb": {
+   "name": "RTX 3060",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-3060-ti-8gb": {
+   "name": "RTX 3060 Ti",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-3070-8gb": {
+   "name": "RTX 3070",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-3070-ti-8gb": {
+   "name": "RTX 3070 Ti",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-3080-10gb": {
+   "name": "RTX 3080",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-3080-ti-12gb": {
+   "name": "RTX 3080 Ti",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-3090-24gb": {
+   "name": "RTX 3090",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-3090-ti-24gb": {
+   "name": "RTX 3090 Ti",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4000-ada-20gb": {
+   "name": "RTX 4000 Ada",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4060-ti-16gb": {
+   "name": "RTX 4060 Ti",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4070-12gb": {
+   "name": "RTX 4070",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4070-super-12gb": {
+   "name": "RTX 4070 SUPER",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4070-ti-12gb": {
+   "name": "RTX 4070 Ti",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4070-ti-super-16gb": {
+   "name": "RTX 4070 Ti SUPER",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4080-16gb": {
+   "name": "RTX 4080",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4080-super-16gb": {
+   "name": "RTX 4080 SUPER",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4090-24gb": {
+   "name": "RTX 4090",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-4090d-24gb": {
+   "name": "GeForce RTX 4090 D",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-5000-ada-32gb": {
+   "name": "RTX 5000 Ada",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-5060-8gb": {
+   "name": "RTX 5060",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-5060-ti-16gb": {
+   "name": "RTX 5060 Ti",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-5070-12gb": {
+   "name": "RTX 5070",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-5070-ti-16gb": {
+   "name": "RTX 5070 Ti",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-5080-16gb": {
+   "name": "RTX 5080",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-5090-32gb": {
+   "name": "RTX 5090",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-5880-ada-48gb": {
+   "name": "RTX 5880 Ada",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "rtx-6000-ada-48gb": {
+   "name": "RTX 6000 Ada",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-a2000-6gb": {
+   "name": "RTX A2000",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-a4000-16gb": {
+   "name": "RTX A4000",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-a4500-20gb": {
+   "name": "RTX A4500",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-a5000-24gb": {
+   "name": "RTX A5000",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-a6000-48gb": {
+   "name": "RTX A6000",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-4000-24gb": {
+   "name": "RTX PRO 4000",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-4500-32gb": {
+   "name": "RTX PRO 4500",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-4500-server-32gb": {
+   "name": "RTX PRO 4500 Server",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-5000-48gb": {
+   "name": "RTX PRO 5000",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-6000-max-q-workstation-96gb": {
+   "name": "RTX PRO 6000 Max-Q",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-6000-mig-1g-24gb": {
+   "name": "RTX PRO 6000 MIG slice 24GB",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-6000-mig-2g-48gb": {
+   "name": "RTX PRO 6000 MIG slice 48GB",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-6000-server-96gb": {
+   "name": "RTX PRO 6000 Server",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "rtx-pro-6000-workstation-96gb": {
+   "name": "RTX PRO 6000",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "t4-16gb": {
+   "name": "T4",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "v100-pcie-16gb": {
+   "name": "V100 PCIe",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "v100-pcie-32gb": {
+   "name": "V100 PCIe 32GB",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "v100-sxm-16gb": {
+   "name": "V100 SXM2",
+   "first_date": "2026-11-19",
+   "last_date": "2026-12-07"
+  },
+  "v100-sxm-32gb": {
+   "name": "V100 SXM2 32GB",
+   "first_date": "2026-11-20",
+   "last_date": "2026-12-07"
+  },
+  "v100s-32gb": {
+   "name": "V100S",
+   "first_date": "2026-11-30",
+   "last_date": "2026-12-07"
+  }
+ }
+}
