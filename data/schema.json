@@ -24,7 +24,7 @@
         {"name": "provider_url", "type": "string", "nullable": true, "description": "Where to rent it."},
         {"name": "reseller", "type": "boolean", "description": "true if the cloud resells other clouds' GPUs."},
         {"name": "via", "type": "string", "nullable": true, "description": "Platform the data comes through, e.g. Shadeform; null if read from the cloud directly."},
-        {"name": "cloud_type", "type": "string", "description": "datacenter (the cloud's own or partner data centers) or community (marketplace hosts)."},
+        {"name": "cloud_type", "type": "string", "description": "datacenter (the cloud's own or partner data centers) or community (marketplace hosts). EverXCloud: datacenter = its Premium group (resold from partner clouds), community = its Marketplace group (independent hosts)."},
         {"name": "pricing", "type": "string", "description": "on_demand or spot."},
         {"name": "currency", "type": "string", "description": "Always USD."},
         {"name": "gpu_count", "type": "integer", "description": "GPUs rented together as one machine: 1 = a single GPU; 2, 4, 8 or 16 = a whole multi-GPU machine. Prices stay per GPU-hour (machine = price x gpu_count)."},

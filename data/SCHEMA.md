@@ -27,7 +27,7 @@ API: `/api/v1/offers`
 | `provider_url` | string, nullable | Where to rent it. |
 | `reseller` | boolean | true if the cloud resells other clouds' GPUs. |
 | `via` | string, nullable | Platform the data comes through, e.g. Shadeform; null if read from the cloud directly. |
-| `cloud_type` | string | datacenter (the cloud's own or partner data centers) or community (marketplace hosts). |
+| `cloud_type` | string | datacenter (the cloud's own or partner data centers) or community (marketplace hosts). EverXCloud: datacenter = its Premium group (resold from partner clouds), community = its Marketplace group (independent hosts). |
 | `pricing` | string | on_demand or spot. |
 | `currency` | string | Always USD. |
 | `gpu_count` | integer | GPUs rented together as one machine: 1 = a single GPU; 2, 4, 8 or 16 = a whole multi-GPU machine. Prices stay per GPU-hour (machine = price x gpu_count). |
